@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#2A1A10" />
-  <title>DIORA Café — المنيو الذكي</title>
+  <title>DIORA Café — منيو حجز ليلة رأس السنة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -72,7 +72,6 @@
       font-size: 20px;
       font-weight: 800;
       flex-shrink: 0;
-      letter-spacing: 0;
     }
     .brand-info {
       display: flex;
@@ -89,7 +88,7 @@
     }
     .brand-slogan {
       font-size: 10px;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.2px;
       color: #C9B59E;
       direction: ltr;
       text-align: right;
@@ -120,7 +119,32 @@
       cursor: pointer;
     }
 
-    /* Controls (Search + Group + Categories) */
+    /* Event Banner */
+    .event-banner {
+      background: linear-gradient(135deg, #3A2518 0%, #5B351B 100%);
+      color: var(--cream);
+      border-bottom: 1px solid var(--gold);
+    }
+    .event-banner-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .event-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    .event-sub {
+      font-size: 12px;
+      color: #EADBC8;
+    }
+
+    /* Controls (Search + Categories) */
     .controls-wrap {
       background: var(--cream);
       border-bottom: 1px solid var(--border);
@@ -135,7 +159,7 @@
     }
     .search-box {
       position: relative;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .search-input {
       width: 100%;
@@ -178,30 +202,6 @@
     }
     .search-clear.show { display: flex; }
 
-    .group-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .group-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      padding: 6px 4px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .group-btn.active {
-      background: var(--espresso);
-      color: var(--gold-light);
-      border-color: var(--espresso);
-    }
-
     .cat-strip {
       display: flex;
       gap: 7px;
@@ -216,11 +216,11 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s;
@@ -239,7 +239,7 @@
     }
     .cat-section {
       margin-bottom: 22px;
-      scroll-margin-top: 208px;
+      scroll-margin-top: 175px;
     }
     .cat-header {
       display: flex;
@@ -268,7 +268,7 @@
       color: #5C432F;
       font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       margin-bottom: 10px;
     }
@@ -458,7 +458,7 @@
     .modal-sheet {
       width: 100%;
       max-width: 600px;
-      max-height: 90vh;
+      max-height: 92vh;
       background: var(--cream);
       border-radius: 22px 22px 0 0;
       display: flex;
@@ -502,6 +502,55 @@
       overflow-y: auto;
       flex: 1;
     }
+
+    /* Customer Details Card */
+    .customer-card {
+      background: #FFFDF8;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .customer-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 10px;
+    }
+    .field-group {
+      margin-bottom: 10px;
+    }
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+    .field-label .req {
+      color: var(--danger);
+      margin-right: 3px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+    .field-input:focus { border-color: var(--gold); }
+    .field-input.ltr-num {
+      direction: ltr;
+      text-align: right;
+    }
+
     .cart-item-row {
       background: var(--card);
       border: 1px solid var(--border);
@@ -547,7 +596,7 @@
     }
     .general-notes {
       width: 100%;
-      min-height: 68px;
+      min-height: 64px;
       border: 1.5px solid var(--border);
       background: #fff;
       border-radius: 12px;
@@ -670,15 +719,26 @@
       margin: 0 auto 10px;
     }
     .receipt-title {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 800;
       color: var(--espresso);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     .receipt-sub {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .receipt-warn {
+      background: #FFF7E6;
+      border: 1px solid #E5B966;
+      color: #6B4414;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
     }
     .ticket-card {
       background: #FFFDF9;
@@ -697,6 +757,14 @@
       margin-bottom: 8px;
       border-bottom: 1px solid var(--border);
       color: var(--espresso);
+    }
+    .ticket-meta {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.6;
     }
     .ticket-row {
       display: flex;
@@ -762,19 +830,23 @@
     </div>
   </header>
 
-  <!-- Search + Filters -->
+  <!-- Event Banner -->
+  <div class="event-banner">
+    <div class="event-banner-inner">
+      <div>
+        <div class="event-title">منيو حجز ليلة رأس السنة</div>
+        <div class="event-sub">اختر أصنافك مسبقاً وسنتواصل معك صباح يوم الحفلة للتأكيد</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search + Categories -->
   <div class="controls-wrap">
     <div class="controls-inner">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input id="searchInput" class="search-input" type="search" placeholder="ابحث في منيو ديورا (مشويات، قهوة، وافل...)" autocomplete="off" />
+        <input id="searchInput" class="search-input" type="search" placeholder="ابحث في منيو رأس السنة (مشويات، طواجن، ستيك...)" autocomplete="off" />
         <button id="searchClear" class="search-clear" type="button" aria-label="مسح البحث">×</button>
-      </div>
-      <div class="group-tabs" id="groupTabs">
-        <button class="group-btn active" data-group="all" type="button">الكل</button>
-        <button class="group-btn" data-group="food" type="button">المأكولات</button>
-        <button class="group-btn" data-group="drinks" type="button">المشروبات</button>
-        <button class="group-btn" data-group="dessert" type="button">الحلويات</button>
       </div>
       <div class="cat-strip" id="catStrip"></div>
     </div>
@@ -788,7 +860,7 @@
     <div id="cartBar" class="cart-bar hidden" role="button" tabindex="0">
       <div class="cart-bar-left">
         <span id="cartCount" class="cart-count">0</span>
-        <span class="cart-label">مراجعة الطلب</span>
+        <span class="cart-label">مراجعة طلب الحجز</span>
       </div>
       <span id="cartTotal" class="cart-total">0 ج.م</span>
     </div>
@@ -798,7 +870,7 @@
   <div id="cartModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title" id="cartModalTitle">مراجعة طلبك</div>
+        <div class="modal-title" id="cartModalTitle">تأكيد طلب حجز رأس السنة</div>
         <button id="closeCartModal" class="modal-close" type="button" aria-label="إغلاق">×</button>
       </div>
       <div class="modal-body" id="cartModalBody"></div>
@@ -808,7 +880,7 @@
           <span>الإجمالي</span>
           <span id="modalTotalPrice">0 ج.م</span>
         </div>
-        <button id="sendOrderBtn" class="btn-primary" type="button">إرسال الطلب الآن</button>
+        <button id="sendOrderBtn" class="btn-primary" type="button">تأكيد وإرسال طلب الحجز</button>
       </div>
     </div>
   </div>
@@ -817,7 +889,7 @@
   <div id="successModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">تأكيد الطلب</div>
+        <div class="modal-title">تم استلام الحجز</div>
         <button id="closeSuccessModal" class="modal-close" type="button" aria-label="إغلاق">×</button>
       </div>
       <div class="modal-body" id="successModalBody"></div>
@@ -831,11 +903,11 @@
   <div id="tableModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">اختر رقم طاولتك</div>
+        <div class="modal-title">اختر رقم طاولة الحجز</div>
         <button id="closeTableModal" class="modal-close" type="button" aria-label="إغلاق">×</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">يرجى اختيار رقم الطاولة الجالس عليها لكي يصلك الطلب في مكانك:</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">يرجى اختيار رقم الطاولة المخصص لحجزك:</p>
         <div class="table-grid" id="tableGrid"></div>
       </div>
     </div>
@@ -847,39 +919,34 @@
 
       const BRIDGE_URL = "https://script.google.com/macros/s/AKfycbxJhZPXXvvS9goTJ3Ci-3JE42V4F8TWt1aYACyEis-VLFCeNeozZubMwDzJEyLxE6XW/exec";
       const MAX_TABLES = 64;
-      const COOLDOWN_MS = 15000;
-      const MENU = [{"id":"breakfast","group":"food","title":"الفطار","en":"Breakfast","note":"","items":[{"n":"فطار كلاسيك","d":"بيض اومليت + سلطة + عيش + شاي","p":100,"id":"i1"},{"n":"ميكس معجنات + شاي","d":"","p":100,"id":"i2"},{"n":"فطار أمريكي","d":"بيض اومليت + سلامي + رومي + سلطة + عيش + شاي","p":120,"id":"i3"},{"n":"ساندوتش تونة","d":"تونة + بصل + طماطم + فلفل + عيش شوفان","p":120,"id":"i4"}]},{"id":"platters","group":"food","title":"الصواني","en":"Platters","note":"جميع الصواني تقدم مع أرز بسمتي + سلطات + عيش","items":[{"n":"صنية الصحاب","d":"نص لحمة ضاني + نص فرخة + ربع كفتة + ربع سجق + 4 شوربة لسان","p":1000,"id":"i5"},{"n":"صنية اللمة","d":"فرخة مشوية + نص كفتة + نص سجق + 4 شوربة لسان","p":1250,"id":"i6"},{"n":"صنية الملوك","d":"4 حمام + نص كفتة + نص شيش + 4 شوربة لسان","p":2000,"id":"i7"},{"n":"صنية المزاج","d":"نص كباب + نص كفتة + نص شيش + نص سجق + ممبار + طاجن ملوخية + 4 شوربة لسان","p":2500,"id":"i8"}]},{"id":"ekkela","group":"food","title":"أطباق الأكيلة","en":"Ekkela Dishes","note":"الأطباق تقدم مع أرز بسمتي + محاشي","items":[{"n":"ربع فرخة + كفتة + ستيك","d":"","p":385,"id":"i9"},{"n":"نصف فرخة + كباب وكفتة","d":"","p":465,"id":"i10"},{"n":"كفتة + حمام محشي","d":"","p":500,"id":"i11"},{"n":"2 حمام","d":"","p":570,"id":"i12"},{"n":"نص كباب + كفتة","d":"","p":580,"id":"i13"},{"n":"ميكس جريل (أكيلة)","d":"","p":650,"id":"i14"},{"n":"حمام + ستيك + كفتة","d":"","p":650,"id":"i15"},{"n":"طبق موزة ضاني","d":"","p":650,"id":"i16"},{"n":"2 حمام + ستيك + كفتة","d":"","p":780,"id":"i17"},{"n":"موزة + حمام محشي","d":"","p":800,"id":"i18"}]},{"id":"grills","group":"food","title":"مشويات","en":"Grills","note":"","items":[{"n":"كباب ضاني (كيلو)","d":"","p":1200,"id":"i19"},{"n":"كباب ضاني (نص كيلو)","d":"","p":650,"id":"i20"},{"n":"كباب ضاني (تلت كيلو)","d":"","p":450,"id":"i21"},{"n":"كباب فلتو (كيلو)","d":"","p":1100,"id":"i22"},{"n":"كباب فلتو (نص كيلو)","d":"","p":600,"id":"i23"},{"n":"كباب فلتو (تلت كيلو)","d":"","p":400,"id":"i24"},{"n":"كباب وكفتة (كيلو)","d":"","p":1150,"id":"i25"},{"n":"كباب وكفتة (نص كيلو)","d":"","p":600,"id":"i26"},{"n":"كباب وكفتة (تلت كيلو)","d":"","p":400,"id":"i27"},{"n":"شواية ميكس (كيلو)","d":"","p":1000,"id":"i28"},{"n":"شواية ميكس (نص كيلو)","d":"","p":550,"id":"i29"},{"n":"شواية ميكس (تلت كيلو)","d":"","p":350,"id":"i30"},{"n":"ريش ضاني (كيلو)","d":"","p":1800,"id":"i31"},{"n":"ريش ضاني (نص كيلو)","d":"","p":950,"id":"i32"},{"n":"فرخة مشوية","d":"","p":400,"id":"i33"},{"n":"نصف فرخة مشوية","d":"","p":220,"id":"i34"},{"n":"كفتة (كيلو)","d":"","p":1000,"id":"i35"},{"n":"كفتة (نص كيلو)","d":"","p":540,"id":"i36"},{"n":"كفتة (تلت كيلو)","d":"","p":360,"id":"i37"},{"n":"شيش (كيلو)","d":"","p":600,"id":"i38"},{"n":"شيش (نص كيلو)","d":"","p":350,"id":"i39"},{"n":"شيش (تلت كيلو)","d":"","p":210,"id":"i40"}]},{"id":"tagines","group":"food","title":"الطواجن","en":"Tagines","note":"","items":[{"n":"كوارع بورق العنب","d":"","p":250,"id":"i41"},{"n":"عكاوي","d":"","p":300,"id":"i42"},{"n":"لحمة بالبصل","d":"","p":350,"id":"i43"},{"n":"بامية باللحمة","d":"","p":350,"id":"i44"},{"n":"لحمة بالخضار","d":"","p":350,"id":"i45"},{"n":"لسان عصفور باللحمة","d":"","p":350,"id":"i46"},{"n":"طاجن سي فود","d":"","p":350,"id":"i47"},{"n":"ورقة لحمة","d":"","p":350,"id":"i48"}]},{"id":"sandwiches","group":"food","title":"الساندوتشات","en":"Sandwiches","note":"","items":[{"n":"ساندوتش كفتة","d":"","p":130,"id":"i49"},{"n":"ساندوتش سجق","d":"","p":130,"id":"i50"},{"n":"ساندوتش شيش","d":"","p":130,"id":"i51"},{"n":"تشيكن فاهيتا","d":"","p":160,"id":"i52"},{"n":"كانتري كلاب","d":"","p":199,"id":"i53"},{"n":"سويت تشيلي","d":"","p":199,"id":"i54"},{"n":"بيف فاهيتا","d":"","p":220,"id":"i55"},{"n":"كوردن بلو (ساندوتش)","d":"","p":230,"id":"i56"},{"n":"برجر مشروم","d":"","p":230,"id":"i57"},{"n":"برجر بصل مكرمل","d":"","p":230,"id":"i58"}]},{"id":"pizza","group":"food","title":"بيتزا","en":"Pizza","note":"","items":[{"n":"بيتزا مارجريتا","d":"","p":160,"id":"i59"},{"n":"بيتزا سلامي","d":"","p":280,"id":"i60"},{"n":"بيتزا باربيكيو","d":"","p":290,"id":"i61"},{"n":"بيتزا تشيكن رانش","d":"","p":290,"id":"i62"},{"n":"بيتزا ميكس جبن","d":"","p":290,"id":"i63"},{"n":"بيتزا تونة","d":"","p":295,"id":"i64"},{"n":"سوبر تشيكن","d":"","p":299,"id":"i65"},{"n":"بيتزا تشيكن تيكساس","d":"","p":310,"id":"i66"},{"n":"بيتزا جمبري","d":"","p":310,"id":"i67"},{"n":"بيتزا سي فود","d":"","p":330,"id":"i68"},{"n":"بيتزا ميكس لحوم","d":"","p":350,"id":"i69"}]},{"id":"main_course","group":"food","title":"أطباق رئيسية","en":"Main Course","note":"الأطباق تقدم مع سايد من اختيارك (مكرونة وايت صوص / ريد صوص أو أرز مع سوتيه أو ماش بوتيتو مع سوتيه)","sideHint":true,"items":[{"n":"وجبة أطفال","d":"","p":220,"id":"i70"},{"n":"تشيكن كانتري","d":"","p":290,"id":"i71"},{"n":"تشيكن هاني ماستر","d":"","p":300,"id":"i72"},{"n":"جريلد تشيكن","d":"","p":330,"id":"i73"},{"n":"تشيكن كيف","d":"","p":350,"id":"i74"},{"n":"بيكاتا تشيكن مشروم","d":"","p":390,"id":"i75"},{"n":"تشيكن كريمي","d":"","p":450,"id":"i76"},{"n":"ميكس تشيكن","d":"","p":500,"id":"i77"},{"n":"ستراجانوف","d":"","p":500,"id":"i78"},{"n":"بيف فيليه صوص مشروم","d":"","p":525,"id":"i79"},{"n":"بيف فيليه صوص بيبر","d":"","p":550,"id":"i80"},{"n":"بيف فيليه صوص نعناع","d":"","p":550,"id":"i81"},{"n":"ريب أي أند جريل","d":"","p":560,"id":"i82"},{"n":"ريب أي أند كوردن بلو","d":"","p":600,"id":"i83"},{"n":"بيكاتا لحمة","d":"","p":620,"id":"i84"},{"n":"كوردن بلو","d":"","p":630,"id":"i85"},{"n":"ميكس جريل","d":"","p":650,"id":"i86"},{"n":"ميكس لحوم","d":"","p":700,"id":"i87"},{"n":"أوريجينال ستيك","d":"","p":730,"id":"i88"}]},{"id":"pasta","group":"food","title":"باستا","en":"Pasta","note":"","items":[{"n":"مكرونة نابولي","d":"","p":95,"id":"i89"},{"n":"اسباجتي بلونيز","d":"","p":180,"id":"i90"},{"n":"نجريسكو","d":"","p":220,"id":"i91"},{"n":"باستا جريلد تشيكن","d":"","p":220,"id":"i92"},{"n":"ماك أند تشيز","d":"","p":220,"id":"i93"},{"n":"تشيكن تشاينيز نودلز","d":"","p":230,"id":"i94"},{"n":"ألفريدو","d":"","p":250,"id":"i95"},{"n":"فوتتشيني","d":"","p":250,"id":"i96"},{"n":"تيكساس باستا","d":"","p":250,"id":"i97"},{"n":"بينا سي فود","d":"","p":280,"id":"i98"}]},{"id":"soups","group":"food","title":"الشورب","en":"Soups","note":"","items":[{"n":"شوربة لسان عصفور","d":"","p":50,"id":"i99"},{"n":"شوربة ملوخية","d":"","p":70,"id":"i100"},{"n":"شوربة بصل","d":"","p":90,"id":"i101"},{"n":"شوربة تشيكن كريمي","d":"","p":120,"id":"i102"},{"n":"شوربة مشروم كريمي","d":"","p":130,"id":"i103"},{"n":"شوربة تشيكن مشروم كريمي","d":"","p":150,"id":"i104"},{"n":"شوربة سي فود","d":"","p":205,"id":"i105"}]},{"id":"student_meals","group":"food","title":"وجبات طلبة","en":"Student Meals","note":"","items":[{"n":"ربع فرخة (ورك) + أرز","d":"","p":150,"id":"i106"},{"n":"ربع فرخة + 2 كفتة + أرز","d":"","p":200,"id":"i107"},{"n":"4 كفتة + أرز + بطاطس فارم","d":"","p":200,"id":"i108"},{"n":"2 كفتة + 3 قطع شيش + أرز","d":"","p":200,"id":"i109"}]},{"id":"appetizers","group":"food","title":"مقبلات","en":"Appetizers","note":"","items":[{"n":"بطاطس فارم","d":"","p":50,"id":"i110"},{"n":"ممبار","d":"","p":60,"id":"i111"},{"n":"سمبوسة لحمة 5 قطع","d":"","p":90,"id":"i112"},{"n":"سمبوسك جبنة 5 قطع","d":"","p":90,"id":"i113"},{"n":"أونيون رينج","d":"","p":90,"id":"i114"},{"n":"أصابع موتزاريلا","d":"","p":120,"id":"i115"}]},{"id":"side_dishes","group":"food","title":"الأصناف الجانبية","en":"Side Dishes","note":"","items":[{"n":"عيش","d":"","p":10,"id":"i116"},{"n":"أرز شعرية","d":"","p":45,"id":"i117"},{"n":"بنا ريد","d":"","p":50,"id":"i118"},{"n":"بطاطس فارم (جانبي)","d":"","p":50,"id":"i119"},{"n":"روزيتو","d":"","p":60,"id":"i120"},{"n":"ماش بوتيتو","d":"","p":60,"id":"i121"},{"n":"خضار سوتيه","d":"","p":60,"id":"i122"},{"n":"أرز مكسيكي","d":"","p":65,"id":"i123"},{"n":"أرز بسمتي أصفر","d":"","p":70,"id":"i124"},{"n":"أرز بسمتي أبيض","d":"","p":70,"id":"i125"},{"n":"أرز معمر","d":"","p":80,"id":"i126"},{"n":"كومبو","d":"","p":80,"id":"i127"},{"n":"محشي مشكل","d":"","p":100,"id":"i128"},{"n":"أرز كريمي","d":"","p":120,"id":"i129"},{"n":"بنا وايت","d":"","p":120,"id":"i130"},{"n":"فتة كوارع","d":"","p":150,"id":"i131"},{"n":"فتة موزة بتلو","d":"","p":350,"id":"i132"}]},{"id":"salads","group":"food","title":"السلطات","en":"Salads","note":"","items":[{"n":"سلطة خضراء","d":"","p":20,"id":"i133"},{"n":"مخلل","d":"","p":20,"id":"i134"},{"n":"سلطة مشوية","d":"","p":25,"id":"i135"},{"n":"سلطة طحينة","d":"","p":30,"id":"i136"},{"n":"سلطة بابا غنوج","d":"","p":30,"id":"i137"},{"n":"روس سلاط","d":"","p":30,"id":"i138"},{"n":"تبولة","d":"","p":30,"id":"i139"},{"n":"سلطة كول سلو","d":"","p":45,"id":"i140"},{"n":"جريك سلاط","d":"","p":45,"id":"i141"},{"n":"تومية","d":"","p":50,"id":"i142"},{"n":"فتوش","d":"","p":90,"id":"i143"},{"n":"سيزر سلاط","d":"","p":180,"id":"i144"},{"n":"جريلد سلاط","d":"","p":180,"id":"i145"}]},{"id":"hot_drinks","group":"drinks","title":"مشروبات ساخنة","en":"Hot Drinks","note":"","items":[{"n":"شاي","d":"","p":40,"id":"i146"},{"n":"شاي أخضر","d":"","p":40,"id":"i147"},{"n":"شاي فليفر","d":"","p":45,"id":"i148"},{"n":"قرفة","d":"","p":50,"id":"i149"},{"n":"زنجبيل","d":"","p":50,"id":"i150"},{"n":"يانسون","d":"","p":50,"id":"i151"},{"n":"نعناع","d":"","p":50,"id":"i152"},{"n":"جنزبيل بالقرفة","d":"","p":50,"id":"i153"},{"n":"أعشاب","d":"","p":60,"id":"i154"},{"n":"قرفة باللبن","d":"","p":60,"id":"i155"},{"n":"جنزبيل وقرفة باللبن","d":"","p":60,"id":"i156"},{"n":"زنجبيل باللبن","d":"","p":60,"id":"i157"},{"n":"براد شاي","d":"","p":70,"id":"i158"},{"n":"هوت سيدر","d":"","p":75,"id":"i159"},{"n":"سحلب","d":"","p":75,"id":"i160"},{"n":"هوت شوكليت","d":"","p":75,"id":"i161"},{"n":"هوت وايت شوكليت","d":"","p":75,"id":"i162"},{"n":"هوت شوكليت نوتيلا","d":"","p":95,"id":"i163"},{"n":"هوت لوتس","d":"","p":95,"id":"i164"},{"n":"هوت شوكليت مارشيميلو","d":"","p":95,"id":"i165"}]},{"id":"hot_coffee","group":"drinks","title":"قهوة ساخنة","en":"Hot Coffee Drinks","note":"","items":[{"n":"اسبريسو","d":"","p":50,"id":"i166"},{"n":"اسبريسو دابل","d":"","p":60,"id":"i167"},{"n":"موكاتو سينجل","d":"","p":53,"id":"i168"},{"n":"موكاتو دابل","d":"","p":66,"id":"i169"},{"n":"موكاتو بيستاشيو","d":"","p":115,"id":"i170"},{"n":"موكاتو نوتيلا","d":"","p":107,"id":"i171"},{"n":"موكاتو لوتس","d":"","p":107,"id":"i172"},{"n":"كافيه لاتيه","d":"","p":70,"id":"i173"},{"n":"كابيتشينو","d":"","p":85,"id":"i174"},{"n":"موكا","d":"","p":90,"id":"i175"},{"n":"موكا مارشيميلو","d":"","p":99,"id":"i176"},{"n":"فلات وايت","d":"","p":95,"id":"i177"},{"n":"كورتو","d":"","p":72,"id":"i178"},{"n":"كوبانا سينجل","d":"","p":60,"id":"i179"},{"n":"كوبانا دابل","d":"","p":70,"id":"i180"},{"n":"أمريكانو","d":"","p":63,"id":"i181"},{"n":"هوت أفوكادو","d":"","p":73,"id":"i182"},{"n":"وايت موكا","d":"","p":95,"id":"i183"},{"n":"قهوة تركي سينجل","d":"","p":49,"id":"i184"},{"n":"قهوة تركي دابل","d":"","p":59,"id":"i185"},{"n":"قهوة فرنساوي","d":"","p":70,"id":"i186"},{"n":"قهوة بندق","d":"","p":79,"id":"i187"},{"n":"نسكافيه وايت","d":"","p":80,"id":"i188"},{"n":"نسكافيه بلاك","d":"","p":60,"id":"i189"},{"n":"هوت كارميل ميكاتو","d":"","p":90,"id":"i190"},{"n":"هوت سبانش لاتيه","d":"","p":95,"id":"i191"}]},{"id":"v60","group":"drinks","title":"V60 قهوة مختصة","en":"V60","note":"","items":[{"n":"V60 أثيوبي","d":"","p":120,"id":"i192"},{"n":"V60 كولومبي","d":"","p":140,"id":"i193"},{"n":"V60 برازيلي","d":"","p":140,"id":"i194"}]},{"id":"ice_coffee","group":"drinks","title":"آيس كوفي وفرابيه","en":"Ice Coffee & Frappe","note":"","items":[{"n":"آيس أمريكانو","d":"","p":75,"id":"i195"},{"n":"آيس كابيتشينو","d":"","p":95,"id":"i196"},{"n":"آيس لاتيه","d":"","p":95,"id":"i197"},{"n":"آيس موكا","d":"","p":110,"id":"i198"},{"n":"آيس كراميل موكياتو","d":"","p":130,"id":"i199"},{"n":"آيس سبانش لاتيه","d":"","p":130,"id":"i200"},{"n":"آيس وايت موكا","d":"","p":130,"id":"i201"},{"n":"آيس سبانش بيستاشيو","d":"","p":160,"id":"i202"},{"n":"تراميسو لاتيه","d":"","p":160,"id":"i203"},{"n":"بوبا آيس لاتيه","d":"","p":140,"id":"i204"},{"n":"بوبا آيس موكا","d":"","p":160,"id":"i205"},{"n":"فرابيه فانيلا","d":"","p":120,"id":"i206"},{"n":"فرابيه كراميل","d":"","p":125,"id":"i207"},{"n":"فرابيه تشوكليت","d":"","p":125,"id":"i208"}]},{"id":"matcha","group":"drinks","title":"ماتشا","en":"Matcha","note":"","items":[{"n":"هوت ماتشا","d":"","p":120,"id":"i209"},{"n":"آيس بوبا ماتشا","d":"","p":130,"id":"i210"},{"n":"آيس ماتشا فانيلا","d":"","p":140,"id":"i211"},{"n":"آيس ماتشا فراولة","d":"","p":150,"id":"i212"},{"n":"آيس ماتشا بلوبيري","d":"","p":150,"id":"i213"},{"n":"آيس ماتشا كراميل","d":"","p":150,"id":"i214"},{"n":"آيس ماتشا فراولة كوكونت","d":"","p":160,"id":"i215"},{"n":"ماتشا آيس كراميل بوبا","d":"","p":180,"id":"i216"}]},{"id":"fresh_juices","group":"drinks","title":"عصائر فريش","en":"Fresh Juices","note":"","items":[{"n":"ليمون","d":"","p":60,"id":"i217"},{"n":"ليمون نعناع","d":"","p":70,"id":"i218"},{"n":"برتقال","d":"","p":70,"id":"i219"},{"n":"فراولة","d":"","p":80,"id":"i220"},{"n":"جوافة","d":"","p":80,"id":"i221"},{"n":"بطيخ","d":"","p":80,"id":"i222"},{"n":"مانجو","d":"","p":90,"id":"i223"},{"n":"فراولة باللبن","d":"","p":90,"id":"i224"},{"n":"جوافة باللبن","d":"","p":90,"id":"i225"},{"n":"موز","d":"","p":90,"id":"i226"},{"n":"بلح","d":"","p":90,"id":"i227"},{"n":"كيوي","d":"","p":100,"id":"i228"},{"n":"أفوكادو","d":"","p":185,"id":"i229"}]},{"id":"smoothies","group":"drinks","title":"سموزي","en":"Smoothies","note":"","items":[{"n":"سموزي ليمون","d":"","p":65,"id":"i230"},{"n":"سموزي فراولة","d":"","p":70,"id":"i231"},{"n":"سموزي ليمون نعناع","d":"","p":70,"id":"i232"},{"n":"سموزي خوخ","d":"","p":70,"id":"i233"},{"n":"سموزي باشون فروت","d":"","p":75,"id":"i234"},{"n":"سموزي توت","d":"","p":80,"id":"i235"},{"n":"سموزي ميكس بيري","d":"","p":80,"id":"i236"},{"n":"سموزي ليمون توت","d":"","p":80,"id":"i237"},{"n":"سموزي باشون خوخ","d":"","p":85,"id":"i238"},{"n":"سموزي بلوبيري خوخ","d":"","p":85,"id":"i239"},{"n":"سموزي مانجو","d":"","p":90,"id":"i240"},{"n":"سموزي كيوي","d":"","p":90,"id":"i241"},{"n":"سموزي مانجو باشون","d":"","p":95,"id":"i242"},{"n":"سموزي مانجو كيوي","d":"","p":95,"id":"i243"},{"n":"سموزي تروبيكال","d":"","p":95,"id":"i244"},{"n":"سموزي بلو سكاي","d":"","p":100,"id":"i245"}]},{"id":"cocktails","group":"drinks","title":"كوكتيلات","en":"Cocktails","note":"","items":[{"n":"فلوريدا","d":"","p":110,"id":"i246"},{"n":"بينكي","d":"","p":135,"id":"i247"},{"n":"مانجو وكيوي","d":"","p":140,"id":"i248"},{"n":"توربيكانا","d":"","p":145,"id":"i249"},{"n":"براديس","d":"","p":160,"id":"i250"},{"n":"بينا كولادا","d":"","p":160,"id":"i251"},{"n":"موز بلح","d":"","p":160,"id":"i252"},{"n":"الأفوكادو مانجا","d":"","p":180,"id":"i253"},{"n":"الأفوكادو بلح","d":"","p":180,"id":"i254"},{"n":"الأفوكادو موز","d":"","p":180,"id":"i255"},{"n":"الأفوكادو كيوي","d":"","p":190,"id":"i256"},{"n":"الأفوكادو موز بلح","d":"","p":200,"id":"i257"}]},{"id":"soda","group":"drinks","title":"صودا وموخيتو","en":"Soda Drink","note":"","items":[{"n":"شيري كولا","d":"","p":85,"id":"i258"},{"n":"تشيل صودا","d":"","p":90,"id":"i259"},{"n":"موخيتو نعناع","d":"","p":90,"id":"i260"},{"n":"باترفلاي موخيتو فراولة","d":"","p":95,"id":"i261"},{"n":"باترفلاي موخيتو بلوبيري","d":"","p":95,"id":"i262"},{"n":"باترفلاي موخيتو ميكس بيري","d":"","p":95,"id":"i263"},{"n":"باترفلاي موخيتو باشون","d":"","p":95,"id":"i264"},{"n":"بلو سي","d":"","p":95,"id":"i265"},{"n":"باشون سلاش","d":"","p":110,"id":"i266"},{"n":"موخيتو باور","d":"","p":115,"id":"i267"}]},{"id":"milkshake","group":"drinks","title":"ميلك شيك","en":"Milk Shake","note":"","items":[{"n":"فانيليا ميلك شيك","d":"","p":100,"id":"i268"},{"n":"تشوكليت ميلك شيك","d":"","p":120,"id":"i269"},{"n":"كراميل ميلك شيك","d":"","p":130,"id":"i270"},{"n":"مانجو ميلك شيك","d":"","p":130,"id":"i271"},{"n":"فراولة ميلك شيك","d":"","p":130,"id":"i272"},{"n":"بلوبيري ميلك شيك","d":"","p":130,"id":"i273"},{"n":"ميكس بيري ميلك شيك","d":"","p":130,"id":"i274"},{"n":"باشون فروت ميلك شيك","d":"","p":130,"id":"i275"},{"n":"أوريو ميلك شيك","d":"","p":135,"id":"i276"},{"n":"كيندر ميلك شيك","d":"","p":135,"id":"i277"},{"n":"نوتيلا ميلك شيك","d":"","p":140,"id":"i278"},{"n":"لوتس ميلك شيك","d":"","p":140,"id":"i279"},{"n":"بيستاشيو ميلك شيك","d":"","p":180,"id":"i280"},{"n":"بلينديسمو لوتس","d":"","p":170,"id":"i281"},{"n":"كاجو ميلك شيك","d":"","p":170,"id":"i282"},{"n":"بندق ميلك شيك","d":"","p":170,"id":"i283"},{"n":"بلينديسمو بيستاشيو","d":"","p":180,"id":"i284"},{"n":"تشيزي شيك بلوبيري","d":"","p":185,"id":"i285"},{"n":"تشيزي شيك ميكس بيري","d":"","p":185,"id":"i286"},{"n":"تشيزي شيك فراولة","d":"","p":185,"id":"i287"},{"n":"تشيزي شيك لوتس","d":"","p":200,"id":"i288"},{"n":"تشيزي شيك كيندر","d":"","p":200,"id":"i289"},{"n":"ميلك شيك ريد فيلفت","d":"","p":200,"id":"i290"},{"n":"ميلك شيك تشوكلت كيك","d":"","p":200,"id":"i291"},{"n":"ميلك شيك بينا براونيز","d":"","p":200,"id":"i292"},{"n":"تشيزي شيك بيستاشيو","d":"","p":210,"id":"i293"}]},{"id":"waffle","group":"dessert","title":"وافل","en":"Waffle","note":"","items":[{"n":"وافل نوتيلا","d":"","p":120,"id":"i294"},{"n":"وافل وايت شوكليت","d":"","p":120,"id":"i295"},{"n":"وافل بلاك أند وايت","d":"","p":120,"id":"i296"},{"n":"وافل لوتس","d":"","p":130,"id":"i297"},{"n":"وافل فور سيزون","d":"","p":170,"id":"i298"},{"n":"وافل كيندر","d":"","p":180,"id":"i299"},{"n":"وافل حسب اختيارك","d":"","p":180,"id":"i300"},{"n":"وافل بيستاشيو","d":"","p":190,"id":"i301"}]},{"id":"pancake","group":"dessert","title":"بان كيك","en":"Pancake","note":"","items":[{"n":"بان كيك عسل","d":"","p":85,"id":"i302"},{"n":"بان كيك نوتيلا","d":"","p":95,"id":"i303"},{"n":"بان كيك لوتس","d":"","p":100,"id":"i304"},{"n":"بان كيك وايت أند بلاك","d":"","p":100,"id":"i305"},{"n":"بان كيك كيندر","d":"","p":100,"id":"i306"},{"n":"بان كيك حسب اختيارك","d":"","p":140,"id":"i307"},{"n":"بان كيك بيستاشيو","d":"","p":145,"id":"i308"}]},{"id":"dessert","group":"dessert","title":"حلويات","en":"Dessert","note":"","items":[{"n":"سينابون","d":"","p":115,"id":"i309"},{"n":"تشيز كيك نوتيلا","d":"","p":120,"id":"i310"},{"n":"تشيز كيك كراميل","d":"","p":120,"id":"i311"},{"n":"تشيز كيك شوكليت","d":"","p":120,"id":"i312"},{"n":"تشيز كيك بلوبيري","d":"","p":120,"id":"i313"},{"n":"تشيز كيك ميكس بيري","d":"","p":120,"id":"i314"},{"n":"تشوكليت كيك","d":"","p":120,"id":"i315"},{"n":"سينابون شوكليت","d":"","p":125,"id":"i316"},{"n":"سينابون كراميل","d":"","p":125,"id":"i317"},{"n":"تراميسيو","d":"","p":125,"id":"i318"},{"n":"تشيز كيك لوتس","d":"","p":140,"id":"i319"},{"n":"مولتن كيك شوكليت","d":"","p":140,"id":"i320"},{"n":"مولتن كيك وايت شوكليت","d":"","p":140,"id":"i321"},{"n":"براونيز","d":"","p":140,"id":"i322"},{"n":"ريد فيلفت","d":"","p":140,"id":"i323"},{"n":"مولتن كيك نوتيلا","d":"","p":150,"id":"i324"},{"n":"مولتن كيك لوتس","d":"","p":150,"id":"i325"},{"n":"سان سيباستيان","d":"","p":150,"id":"i326"},{"n":"تشيز كيك بيستاشيو","d":"","p":170,"id":"i327"},{"n":"مولتن كيك كيندر","d":"","p":170,"id":"i328"},{"n":"مولتن كيك بيستاشيو","d":"","p":180,"id":"i329"}]},{"id":"extras","group":"dessert","title":"إضافات","en":"Extras","note":"","items":[{"n":"عسل","d":"","p":10,"id":"i330"},{"n":"صوص شوكليت","d":"","p":20,"id":"i331"},{"n":"صوص كراميل","d":"","p":20,"id":"i332"},{"n":"صوص فراولة","d":"","p":20,"id":"i333"},{"n":"صوص بلوبيري","d":"","p":20,"id":"i334"},{"n":"صوص ميكس بيري","d":"","p":20,"id":"i335"},{"n":"صوص باشون","d":"","p":20,"id":"i336"},{"n":"صوص أناناس","d":"","p":20,"id":"i337"},{"n":"صوص خوخ","d":"","p":20,"id":"i338"},{"n":"إضافة نوتيلا","d":"","p":20,"id":"i339"},{"n":"إضافة وايت تشوكليت","d":"","p":20,"id":"i340"},{"n":"إضافة لوتس","d":"","p":20,"id":"i341"},{"n":"إضافة مارشيميلو","d":"","p":20,"id":"i342"},{"n":"إضافة كوكيز","d":"","p":20,"id":"i343"},{"n":"إضافة أوريو","d":"","p":20,"id":"i344"},{"n":"لبن","d":"","p":25,"id":"i345"},{"n":"آيس كريم","d":"","p":25,"id":"i346"},{"n":"فانيليا (سيرب)","d":"","p":30,"id":"i347"},{"n":"كراميل (سيرب)","d":"","p":30,"id":"i348"},{"n":"بندق (سيرب)","d":"","p":30,"id":"i349"},{"n":"موخيتو (سيرب)","d":"","p":30,"id":"i350"},{"n":"شيري (سيرب)","d":"","p":30,"id":"i351"},{"n":"بلو كوراساو (سيرب)","d":"","p":30,"id":"i352"},{"n":"نعناع (سيرب)","d":"","p":30,"id":"i353"},{"n":"جوز هند (سيرب)","d":"","p":30,"id":"i354"},{"n":"إضافة كيندر","d":"","p":35,"id":"i355"},{"n":"إضافة بيستاشيو","d":"","p":35,"id":"i356"},{"n":"مكسرات","d":"","p":45,"id":"i357"}]}];
+      const COOLDOWN_MS = 20000;
+      const MENU = [{"id":"main_course","title":"الأطباق الرئيسية","en":"Main Course","note":"كل الأطباق يقدم معها سايد (أرز + سوتيه) أو (بينا وايت / ريد + بطاطس)","sideHint":true,"items":[{"n":"وجبة أطفال","d":"","p":350,"id":"ny1"},{"n":"تشيكن كريمي","d":"","p":600,"id":"ny2"},{"n":"ميكس جريل","d":"كفتة - شيش - كباب - صدر جريلد","p":800,"id":"ny3"},{"n":"أوريجنال ستيك","d":"","p":850,"id":"ny4"},{"n":"ريب آي وكوردن بلو","d":"","p":800,"id":"ny5"}]},{"id":"ekkela","title":"أطباق الأكيلة","en":"Ekkela Dishes","note":"","items":[{"n":"ربع فرخة + ستيك + كفتة","d":"","p":500,"id":"ny6"},{"n":"نص فرخة + كباب + كفتة","d":"","p":600,"id":"ny7"},{"n":"نص كباب + كفتة","d":"","p":750,"id":"ny8"},{"n":"طبق موزة ضاني","d":"","p":800,"id":"ny9"}]},{"id":"grills","title":"مشويات","en":"Grills","note":"","items":[{"n":"كباب ضاني (كيلو)","d":"","p":1400,"id":"ny10"},{"n":"كباب ضاني (نص كيلو)","d":"","p":750,"id":"ny11"},{"n":"كفتة (كيلو)","d":"","p":1200,"id":"ny12"},{"n":"كفتة (نص كيلو)","d":"","p":650,"id":"ny13"},{"n":"شيش (كيلو)","d":"","p":800,"id":"ny14"},{"n":"شيش (نص كيلو)","d":"","p":460,"id":"ny15"},{"n":"ريش ضاني (كيلو)","d":"","p":2000,"id":"ny16"},{"n":"ريش ضاني (نص كيلو)","d":"","p":1100,"id":"ny17"},{"n":"شواية ميكس (كيلو)","d":"","p":1200,"id":"ny18"}]},{"id":"tagines","title":"الطواجن","en":"Tagines","note":"","items":[{"n":"لحمة خضار","d":"","p":450,"id":"ny19"},{"n":"لسان عصفور باللحمة","d":"","p":450,"id":"ny20"},{"n":"ورقة لحمة","d":"","p":450,"id":"ny21"},{"n":"فتة موزة بتلو","d":"","p":450,"id":"ny22"},{"n":"بامية باللحمة","d":"","p":450,"id":"ny23"},{"n":"لحمة بالبصل","d":"","p":450,"id":"ny24"},{"n":"عكاوي بالبصل","d":"","p":450,"id":"ny25"},{"n":"ورق عنب بالكوارع","d":"","p":350,"id":"ny26"}]}];
 
-      // Lookup maps
       const ITEM_MAP = Object.create(null);
-      const CAT_MAP = Object.create(null);
       MENU.forEach(cat => {
-        CAT_MAP[cat.id] = cat;
         cat.items.forEach(it => {
           ITEM_MAP[it.id] = Object.assign({}, it, { catId: cat.id, sideHint: !!cat.sideHint });
         });
       });
 
-      // Detect table from URL (?table=1..64)
       const params = new URLSearchParams(window.location.search);
       const rawTable = parseInt(params.get("table"), 10);
       const isTableLocked = Number.isInteger(rawTable) && rawTable >= 1 && rawTable <= MAX_TABLES;
 
       let state = {
         table: isTableLocked ? rawTable : null,
-        group: "all",
         search: "",
-        cart: Object.create(null), // itemId -> { qty, note }
+        cart: Object.create(null),
+        customerName: "",
+        customerPhone: "",
         generalNote: "",
         sending: false,
         lastSentAt: 0
       };
 
-      // DOM elements
       const tableBadge = document.getElementById("tableBadge");
       const searchInput = document.getElementById("searchInput");
       const searchClear = document.getElementById("searchClear");
-      const groupTabs = document.getElementById("groupTabs");
       const catStrip = document.getElementById("catStrip");
       const menuContainer = document.getElementById("menuContainer");
       const cartBar = document.getElementById("cartBar");
@@ -908,6 +975,23 @@
           .replace(/ى/g, "ي")
           .replace(/[ً-ٟ]/g, "")
           .trim();
+      }
+
+      function normalizePhone(raw) {
+        let digits = String(raw || "")
+          .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+          .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+          .replace(/[^\d]/g, "");
+        if (digits.startsWith("0020")) {
+          digits = digits.slice(3);
+        } else if (digits.startsWith("20") && digits.length === 12) {
+          digits = digits.slice(1);
+        }
+        return digits;
+      }
+
+      function isValidEgyptPhone(digits) {
+        return /^01[0125]\d{8}$/.test(digits);
       }
 
       function escapeHtml(str) {
@@ -940,7 +1024,6 @@
         const result = [];
         for (let i = 0; i < MENU.length; i++) {
           const cat = MENU[i];
-          if (state.group !== "all" && cat.group !== state.group) continue;
           if (!q) {
             result.push(cat);
           } else {
@@ -1087,7 +1170,9 @@
           cartModal.classList.remove("open");
           return;
         }
-        cartModalTitle.textContent = state.table ? `مراجعة طلب طاولة رقم ${state.table}` : "مراجعة طلبك";
+        cartModalTitle.textContent = state.table
+          ? `حجز رأس السنة — طاولة رقم ${state.table}`
+          : "تأكيد طلب حجز رأس السنة";
 
         let html = "";
         if (!isTableLocked) {
@@ -1102,13 +1187,26 @@
             </div>`;
         }
 
+        html += `
+          <div class="customer-card">
+            <div class="customer-card-title">بيانات صاحب الحجز (مطلوبة للتأكيد)</div>
+            <div class="field-group">
+              <label class="field-label" for="customerNameInput">اسم صاحب الحجز<span class="req">*</span></label>
+              <input id="customerNameInput" class="field-input" type="text" value="${escapeHtml(state.customerName)}" placeholder="اكتب اسمك ثلاثي أو ثنائي" maxlength="60" autocomplete="name" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="customerPhoneInput">رقم الموبايل<span class="req">*</span></label>
+              <input id="customerPhoneInput" class="field-input ltr-num" type="tel" inputmode="tel" value="${escapeHtml(state.customerPhone)}" placeholder="01xxxxxxxxx" maxlength="16" autocomplete="tel" />
+            </div>
+          </div>`;
+
         ids.forEach(id => {
           const item = ITEM_MAP[id];
           const entry = state.cart[id];
           if (!item || !entry) return;
           const placeholder = item.sideHint
-            ? "اختر السايد (مكرونة وايت/ريد أو أرز سوتيه أو ماش بوتيتو) أو أي ملاحظة..."
-            : "ملاحظة لهذا الصنف (مثال: بدون بصل، سكر زيادة)...";
+            ? "اختر السايد: (أرز + سوتيه) أو (بينا وايت/ريد + بطاطس)..."
+            : "ملاحظة لهذا الصنف (مثال: درجة التسوية، بدون بصل)...";
           html += `
             <div class="cart-item-row">
               <div class="cart-item-top">
@@ -1127,8 +1225,8 @@
         });
 
         html += `
-          <label class="general-notes-label" for="generalNoteInput">ملاحظات عامة على الطلب (اختياري):</label>
-          <textarea id="generalNoteInput" class="general-notes" placeholder="مثال: تقديم المشروبات مع الأكل، بدون ثلج..." maxlength="250">${escapeHtml(state.generalNote)}</textarea>
+          <label class="general-notes-label" for="generalNoteInput">ملاحظات عامة على الحجز (اختياري):</label>
+          <textarea id="generalNoteInput" class="general-notes" placeholder="أي ملاحظات إضافية للمطبخ أو موعد الحضور المتوقع..." maxlength="250">${escapeHtml(state.generalNote)}</textarea>
         `;
 
         cartModalBody.innerHTML = html;
@@ -1144,11 +1242,13 @@
         cartModal.classList.add("open");
       }
 
-      function buildOrderMessage(tableNum, itemsSnapshot, generalNote, total, timeStr) {
+      function buildOrderMessage(tableNum, customerName, customerPhone, itemsSnapshot, generalNote, total, timeStr) {
         const lines = [
-          "🛎️ طلب جديد — DIORA Café",
+          "🎄 حجز رأس السنة — DIORA Café",
           `🪑 طاولة رقم: ${tableNum}`,
-          `🕒 الوقت: ${timeStr}`,
+          `👤 الاسم: ${customerName}`,
+          `📞 الموبايل: ${customerPhone}`,
+          `🕒 وقت التسجيل: ${timeStr}`,
           "━━━━━━━━━━━━━━"
         ];
         itemsSnapshot.forEach(row => {
@@ -1165,7 +1265,7 @@
         return lines.join("\n");
       }
 
-      function showSuccessReceipt(tableNum, itemsSnapshot, generalNote, total, timeStr) {
+      function showSuccessReceipt(tableNum, customerName, customerPhone, itemsSnapshot, generalNote, total, timeStr) {
         const rowsHtml = itemsSnapshot.map(r => `
           <div class="ticket-row">
             <span>${escapeHtml(r.name)} × ${r.qty}</span>
@@ -1177,12 +1277,17 @@
         successModalBody.innerHTML = `
           <div class="receipt-box">
             <div class="check-circle">✓</div>
-            <div class="receipt-title">تم إرسال طلبك بنجاح</div>
-            <div class="receipt-sub">وصل طلبك فوراً لمدير الصالة وجاري تحضيره</div>
+            <div class="receipt-title">تم استلام طلب حجزك بنجاح</div>
+            <div class="receipt-sub">وصل طلبك المسبق لليلة رأس السنة، وسيتم التواصل معك صباح يوم الحفلة للتأكيد.</div>
+            <div class="receipt-warn">يرجى عدم إرسال الطلب مرة أخرى لتجنب التكرار؛ ولو رغبت في إضافة أو تعديل أي صنف يمكنك إخبارنا في مكالمة التأكيد.</div>
             <div class="ticket-card">
               <div class="ticket-head">
                 <span>طاولة رقم: ${tableNum}</span>
                 <span>${escapeHtml(timeStr)}</span>
+              </div>
+              <div class="ticket-meta">
+                <div><strong>الاسم:</strong> ${escapeHtml(customerName)}</div>
+                <div><strong>الموبايل:</strong> <span dir="ltr">${escapeHtml(customerPhone)}</span></div>
               </div>
               ${rowsHtml}
               ${generalNote ? `<div class="ticket-note" style="margin-top:6px;padding-right:0;"><strong>ملاحظات:</strong> ${escapeHtml(generalNote)}</div>` : ""}
@@ -1200,6 +1305,22 @@
 
         if (!state.table) {
           showSendError("من فضلك اختر رقم الطاولة أولاً قبل إرسال الطلب.");
+          return;
+        }
+
+        const cleanName = (state.customerName || "").trim();
+        if (cleanName.length < 2) {
+          showSendError("من فضلك اكتب اسم صاحب الحجز بشكل واضح.");
+          const el = document.getElementById("customerNameInput");
+          if (el) el.focus();
+          return;
+        }
+
+        const cleanPhone = normalizePhone(state.customerPhone);
+        if (!isValidEgyptPhone(cleanPhone)) {
+          showSendError("من فضلك أدخل رقم موبايل مصري صحيح مكون من 11 رقم ويبدأ بـ 01.");
+          const el = document.getElementById("customerPhoneInput");
+          if (el) el.focus();
           return;
         }
 
@@ -1233,16 +1354,18 @@
 
         if (itemsSnapshot.length === 0) return;
 
-        const timeStr = new Date().toLocaleTimeString("ar-EG", {
+        const timeStr = new Date().toLocaleString("ar-EG", {
+          day: "2-digit",
+          month: "2-digit",
           hour: "2-digit",
           minute: "2-digit"
         });
         const generalNote = (state.generalNote || "").trim();
-        const messageText = buildOrderMessage(state.table, itemsSnapshot, generalNote, total, timeStr);
+        const messageText = buildOrderMessage(state.table, cleanName, cleanPhone, itemsSnapshot, generalNote, total, timeStr);
 
         state.sending = true;
         sendOrderBtn.disabled = true;
-        sendOrderBtn.textContent = "جاري إرسال الطلب...";
+        sendOrderBtn.textContent = "جاري إرسال طلب الحجز...";
         showSendError("");
 
         try {
@@ -1250,7 +1373,6 @@
             throw new Error("OFFLINE");
           }
 
-          // Use text/plain to avoid CORS preflight with Google Apps Script doPost
           const res = await fetch(BRIDGE_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1267,28 +1389,26 @@
             throw new Error("TELEGRAM_REJECTED");
           }
 
-          // Success! Clear cart and show receipt
           state.lastSentAt = Date.now();
           state.cart = Object.create(null);
           state.generalNote = "";
           cartModal.classList.remove("open");
           renderMenu();
           renderCartBar();
-          showSuccessReceipt(state.table, itemsSnapshot, generalNote, total, timeStr);
+          showSuccessReceipt(state.table, cleanName, cleanPhone, itemsSnapshot, generalNote, total, timeStr);
         } catch (err) {
           if (err && err.message === "OFFLINE") {
-            showSendError("لا يوجد اتصال بالإنترنت حالياً. تأكد من الشبكة واضغط إرسال مرة أخرى.");
+            showSendError("لا يوجد اتصال بالإنترنت حالياً. تأكد من الشبكة وحاول مرة أخرى.");
           } else {
-            showSendError("تعذر إرسال الطلب الآن. تأكد من اتصال الإنترنت وحاول مرة أخرى أو أبلغ الكابتن.");
+            showSendError("تعذر إرسال الطلب الآن. تأكد من اتصال الإنترنت وحاول مرة أخرى.");
           }
         } finally {
           state.sending = false;
           sendOrderBtn.disabled = false;
-          sendOrderBtn.textContent = "إرسال الطلب الآن";
+          sendOrderBtn.textContent = "تأكيد وإرسال طلب الحجز";
         }
       }
 
-      // Build manual table grid
       function renderTableGrid() {
         let btns = "";
         for (let t = 1; t <= MAX_TABLES; t++) {
@@ -1297,22 +1417,12 @@
         tableGrid.innerHTML = btns;
       }
 
-      // Event Listeners
       menuContainer.addEventListener("click", e => {
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
         const id = btn.getAttribute("data-id");
         const action = btn.getAttribute("data-action");
         changeQty(id, action === "inc" ? 1 : -1);
-      });
-
-      groupTabs.addEventListener("click", e => {
-        const btn = e.target.closest("[data-group]");
-        if (!btn) return;
-        state.group = btn.getAttribute("data-group");
-        groupTabs.querySelectorAll(".group-btn").forEach(b => b.classList.toggle("active", b === btn));
-        renderMenu();
-        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       catStrip.addEventListener("click", e => {
@@ -1354,7 +1464,13 @@
       });
 
       cartModalBody.addEventListener("input", e => {
-        if (e.target.matches("[data-note-id]")) {
+        if (e.target.id === "customerNameInput") {
+          state.customerName = e.target.value;
+          showSendError("");
+        } else if (e.target.id === "customerPhoneInput") {
+          state.customerPhone = e.target.value;
+          showSendError("");
+        } else if (e.target.matches("[data-note-id]")) {
           const id = e.target.getAttribute("data-note-id");
           if (state.cart[id]) state.cart[id].note = e.target.value;
         } else if (e.target.id === "generalNoteInput") {
@@ -1367,7 +1483,9 @@
           const val = parseInt(e.target.value, 10);
           state.table = Number.isInteger(val) ? val : null;
           renderTableBadge();
-          cartModalTitle.textContent = state.table ? `مراجعة طلب طاولة رقم ${state.table}` : "مراجعة طلبك";
+          cartModalTitle.textContent = state.table
+            ? `حجز رأس السنة — طاولة رقم ${state.table}`
+            : "تأكيد طلب حجز رأس السنة";
           showSendError("");
         }
       });
@@ -1400,7 +1518,6 @@
         tableModal.classList.remove("open");
       });
 
-      // Initial render
       renderTableBadge();
       renderMenu();
       renderCartBar();
